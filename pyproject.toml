@@ -1,0 +1,22 @@
+[project]
+name = "comfyui-direct3d-v3-mlx"
+description = "ComfyUI node that refines a coarse mesh into a high-detail 3D mesh with Direct3D-V3, natively on Apple Silicon via MLX."
+version = "0.1.0"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "mlx>=0.32.5",
+    "mlx-vlm>=0.8.4,<0.9",
+    "pyfqmr",
+    "scikit-image>=0.22,<0.27",
+    "trimesh>=4",
+    "huggingface_hub",
+]
+classifiers = [
+    "Operating System :: MacOS",
+    "Environment :: GPU",
+]
+
+[tool.comfy]
+PublisherId = "tanis2000"
+DisplayName = "Direct3D-V3 MLX (Apple Silicon)"

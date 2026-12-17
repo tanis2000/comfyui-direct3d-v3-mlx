@@ -1,0 +1,3 @@
+[submodule "vendor/Direct3D-V3-mlx"]
+	path = vendor/Direct3D-V3-mlx
+	url = https://github.com/dgrauet/Direct3D-V3-mlx.git
