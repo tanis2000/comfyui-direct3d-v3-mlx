@@ -6,7 +6,7 @@ natively on Apple Silicon via [MLX](https://github.com/ml-explore/mlx). It wraps
 [dgrauet/Direct3D-V3-mlx](https://github.com/dgrauet/Direct3D-V3-mlx), included as a git submodule in
 `vendor/` (that fork has no `setup.py`).
 
-The coarse mesh comes from [comfyui-vecshape-mlx](../comfyui-vecshape-mlx) or any aligned mesh.
+The coarse mesh comes from [comfyui-vecshape-mlx](https://github.com/tanis2000/comfyui-vecshape-mlx) or any aligned mesh.
 ComfyUI core also has a PyTorch Direct3D-V3 implementation (`Direct3D-V3 Conditioning` and friends); this pack
 is the MLX route.
 
