@@ -6,6 +6,7 @@ import numpy as np
 import torch
 import trimesh
 from comfy_api.latest import Types, io
+from comfy.model_management import throw_exception_if_processing_interrupted
 from comfy.utils import ProgressBar
 from PIL import Image
 
@@ -107,6 +108,7 @@ class Direct3DV3Refine(io.ComfyNode):
         def on_step(stage, completed, total):
             done[stage] = completed
             progress.update_absolute(sum(done.values()))
+            throw_exception_if_processing_interrupted()
 
         coarse = trimesh.Trimesh(
             coarse_mesh.vertices[0].cpu().numpy(), coarse_mesh.faces[0].cpu().numpy(), process=False
