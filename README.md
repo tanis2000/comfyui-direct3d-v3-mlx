@@ -36,7 +36,7 @@ for every stage, `seed`, `max_tokens`, `target_faces` (0 = no simplification), `
 
 [`examples/direct3d_v3_mlx_image_to_mesh.json`](examples/direct3d_v3_mlx_image_to_mesh.json): `LoadImage` ->
 `VecShapeGenerate` -> `Direct3DV3Refine` -> `SaveGLB`, with the normal-map step done by `Qwen21Generate`
-(from [comfyui-qwen2.1-mlx](../comfyui-qwen2.1-mlx)) using the upstream prompt in
+(from [comfyui-qwen2.1-mlx](https://github.com/tanis2000/comfyui-qwen2.1-mlx)) using the upstream prompt in
 [`examples/normal_map_prompt.txt`](examples/normal_map_prompt.txt). Skip the Qwen step by wiring the
 image straight to the refine node. To use your own mesh instead of VecShape, the workflow also has `Load 3D` ->
 `Get 3D Components` (core nodes) ready to connect to `coarse_mesh`; the mesh must be aligned with the image. Qwen-Image 2.1 is under the Qwen research license (non-commercial).
