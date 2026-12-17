@@ -1,8 +1,8 @@
 {
  "id": "direct3d-v3-mlx-image-to-mesh",
  "revision": 0,
- "last_node_id": 7,
- "last_link_id": 6,
+ "last_node_id": 10,
+ "last_link_id": 7,
  "nodes": [
   {
    "id": 1,
@@ -280,6 +280,166 @@
    "widgets_values": [
     "direct3d_v3/mesh"
    ]
+  },
+  {
+   "id": 8,
+   "type": "Load3D",
+   "pos": [
+    60,
+    1000
+   ],
+   "size": [
+    380,
+    620
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model_file",
+     "type": "COMBO",
+     "widget": {
+      "name": "model_file"
+     },
+     "link": null
+    },
+    {
+     "name": "image",
+     "type": "LOAD_3D",
+     "widget": {
+      "name": "image"
+     },
+     "link": null
+    },
+    {
+     "name": "width",
+     "type": "INT",
+     "widget": {
+      "name": "width"
+     },
+     "link": null
+    },
+    {
+     "name": "height",
+     "type": "INT",
+     "widget": {
+      "name": "height"
+     },
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "links": null
+    },
+    {
+     "name": "mesh_path",
+     "type": "STRING",
+     "links": null
+    },
+    {
+     "name": "normal",
+     "type": "IMAGE",
+     "links": null
+    },
+    {
+     "name": "camera_info",
+     "type": "LOAD3D_CAMERA",
+     "links": null
+    },
+    {
+     "name": "recording_video",
+     "type": "VIDEO",
+     "links": null
+    },
+    {
+     "name": "model_3d",
+     "type": "FILE_3D",
+     "links": [
+      7
+     ]
+    },
+    {
+     "name": "model_3d_info",
+     "type": "LOAD3D_MODEL_INFO",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Load3D"
+   },
+   "widgets_values": [
+    "none",
+    "upload3dmodel",
+    "uploadExtraResources",
+    "clear",
+    "",
+    1024,
+    1024
+   ]
+  },
+  {
+   "id": 9,
+   "type": "Get3DComponents",
+   "pos": [
+    500,
+    1000
+   ],
+   "size": [
+    300,
+    60
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model_3d",
+     "type": "FILE_3D_GLB,FILE_3D_GLTF,FILE_3D_OBJ,FILE_3D_STL,FILE_3D",
+     "link": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mesh",
+     "type": "MESH",
+     "links": null
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Get3DComponents"
+   }
+  },
+  {
+   "id": 10,
+   "type": "Note",
+   "pos": [
+    500,
+    1120
+   ],
+   "size": [
+    380,
+    200
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "Note"
+   },
+   "widgets_values": [
+    "Your own mesh instead of VecShape: pick a GLB in Load 3D (upload or the model list), then drag Get 3D Components' mesh output onto Direct3DV3Refine's coarse_mesh input (it replaces the VecShape link). OBJ, GLTF and STL work too.\n\nThe mesh must be aligned with the reference image, in the orientation and framing VecShape produces; otherwise the refinement lands in the wrong place."
+   ]
   }
  ],
  "links": [
@@ -330,9 +490,44 @@
    7,
    0,
    "MESH"
+  ],
+  [
+   7,
+   8,
+   6,
+   9,
+   0,
+   "FILE_3D"
   ]
  ],
- "groups": [],
+ "groups": [
+  {
+   "id": 1,
+   "title": "Coarse mesh from VecShape (default)",
+   "bounding": [
+    420,
+    20,
+    380,
+    350
+   ],
+   "color": "#3f789e",
+   "font_size": 24,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "Coarse mesh from your own GLB (alternative)",
+   "bounding": [
+    40,
+    920,
+    880,
+    720
+   ],
+   "color": "#a1309b",
+   "font_size": 24,
+   "flags": {}
+  }
+ ],
  "config": {},
  "extra": {},
  "version": 0.4
